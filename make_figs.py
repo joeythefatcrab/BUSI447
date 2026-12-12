@@ -387,5 +387,110 @@ for x, y, ls in spokes:
 b += t(310, 262, "They respond with higher wages, tougher terms or less business, which lowers firm value.", "lbl", "middle")
 svg("u10_stake", W, H, b, "Stakeholders around a highly levered firm and what each fears")
 
+
+# ================= FINAL-EXAM UNITS (11-20) =================
+# ---------------- course map, part 2 ----------------
+b = ""
+cols2 = [("4 · FINANCING TOOLS", ["Unit 11: WACC and APV", "Unit 12: debt maturity", "Unit 13: lease vs buy", "Unit 14: convertibles, warrants"]),
+         ("5 · PAYOUT AND RISK", ["Unit 15: payout policy", "Unit 16: risk management", "Unit 17: governance, pay"]),
+         ("6 · BUY AND SELL FIRMS", ["Unit 18: M&A theory, evidence", "Unit 19: M&A valuation", "Unit 20: restructuring"])]
+b += box(170, 8, 300, 46, ["After the capital structure choice", "how firms finance, pay out, govern, combine"], "boxa")
+for i, (h, items) in enumerate(cols2):
+    x = 12 + i * 210
+    b += line(320, 54, x + 95, 84, "ax", True)
+    b += t(x + 95, 100, h, "tb", "middle")
+    for j, s in enumerate(items):
+        b += box(x, 110 + j * 40, 190, 32, [s], "box", "t", False)
+b += t(320, 290, "Question each part answers:", "t", "middle")
+b += t(117, 310, "Which security, which rate?", "lbl", "middle") + t(327, 310, "Pay out, hedge, align managers?", "lbl", "middle") + t(537, 310, "Who wins when firms combine?", "lbl", "middle")
+svg("map2", 640, 322, b, "Course map, part two: financing tools, payout and risk, and buying and selling firms")
+
+# ---------------- Unit 11: APV stack ----------------
+W, H = 600, 262; B0 = 210; sc = 0.05
+b = line(20, B0, 580, B0)
+parts = [("All-equity NPV", 3050.34, "bara"), ("+ PV tax shields", 62.38, "barg"), ("= APV", 3112.71, "bara")]
+x = 60
+b += rect(x, B0 - 3050.34 * sc, 120, 3050.34 * sc, "bara", 2) + t(x + 60, B0 - 3050.34 * sc - 6, "3,050.34", "num", "middle") + t(x + 60, B0 + 16, "Base case at r_A", "t", "middle")
+x = 230
+b += rect(x, B0 - 3112.71 * sc, 120, 62.38 * sc * 4, "barg", 2) + t(x + 60, B0 - 3112.71 * sc - 6, "+62.38", "num", "middle") + t(x + 60, B0 + 16, "Tax shields at r_D", "t", "middle")
+b += t(x + 60, B0 - 3112.71 * sc + 62.38 * sc * 4 + 16, "(shown 4× taller)", "lbl", "middle")
+x = 400
+b += rect(x, B0 - 3112.71 * sc, 120, 3112.71 * sc, "bara", 2) + t(x + 60, B0 - 3112.71 * sc - 6, "3,112.71", "num", "middle") + t(x + 60, B0 + 16, "APV", "t", "middle")
+b += t(20, 254, "Class Example 2: debt of 1,500 at 8% in years 3–4, t = 34% → shield 40.8 a year.", "lbl")
+svg("u11_apv", W, H, b, "APV: all-equity value 3,050.34 plus tax shields 62.38 equals 3,112.71")
+
+# ---------------- Unit 13: lease cash flows ----------------
+W, H = 620, 230; Z = 110
+b = line(30, Z, 600, Z)
+for i in range(4):
+    x = 60 + i * 170
+    b += t(x, Z - 8 if i else Z + 16, f"t = {i}", "t", "middle")
+b += rect(45, Z - 80, 30, 80, "barg", 2) + t(60, Z - 86, "+ price", "num", "middle")
+for i in range(1, 4):
+    x = 60 + i * 170
+    b += rect(x - 32, Z, 28, 40, "barb", 2) + rect(x + 4, Z, 28, 22, "barb", 2)
+    b += t(x, Z + 56, "−L(1−t)", "num", "middle") + t(x, Z + 72, "−t·Dep", "num", "middle")
+b += t(30, 200, "Discount at the after-tax cost of debt r_D(1 − t). Lease if NPV > 0, i.e. payment below break-even.", "lbl")
+b += t(30, 218, "(Lost after-tax salvage at the end too, when there is one.)", "lbl")
+svg("u13_lease", W, H, b, "Leasing instead of buying: save the price today, give up after-tax payments and depreciation shields each year")
+
+# ---------------- Unit 14: convertible payoff ----------------
+W, H = 560, 260; L0, B0 = 60, 220
+def X(s): return L0 + s * 7.5
+def Y(v): return B0 - v * 0.12
+b = line(L0, B0, 540, B0) + line(L0, 20, L0, B0)
+b += f'<polyline class="ln muted dash" points="{X(0):.1f},{Y(1030):.1f} {X(64):.1f},{Y(1030):.1f}"/>'
+b += f'<polyline class="ln bad dash" points="{X(0):.1f},{Y(0):.1f} {X(64):.1f},{Y(1600):.1f}"/>'
+b += f'<polyline class="ln accent" points="{X(0):.1f},{Y(1030):.1f} {X(41.2):.1f},{Y(1030):.1f} {X(64):.1f},{Y(1600):.1f}"/>'
+b += t(X(2), Y(1030) - 6, "Bond floor 1,030", "lbl") + t(X(46), Y(1450), "25 × S", "lbl")
+b += t(X(41.2), B0 + 16, "S = 41.2", "num", "middle") + t(X(32), B0 + 30, "down: 32 (keep bond)", "t", "middle") + t(X(52), B0 + 30, "up: 52 (convert: 1,300)", "t", "middle")
+b += f'<circle class="dot gold" cx="{X(32):.1f}" cy="{Y(1030):.1f}" r="4"/><circle class="dot gold" cx="{X(52):.1f}" cy="{Y(1300):.1f}" r="4"/>'
+b += t(10, 14, "Payoff at maturity", "lbl")
+svg("u14_conv", W, H, b, "Convertible payoff: the larger of the bond's 1,030 and 25 times the stock price")
+
+# ---------------- Unit 15: EPS vs P/E ----------------
+W, H = 600, 210
+b = ""
+rows = [("All equity", "EPS $5.00", "P/E 5.0", "Price $25"), ("Debt buyback", "EPS $7.50 ↑", "P/E 3.33 ↓", "Price $25")]
+for i, (a, e, p, pr) in enumerate(rows):
+    y = 20 + i * 80
+    b += box(10, y, 140, 52, [a], "boxa") + box(170, y, 130, 52, [e], "boxg" if i else "box") + box(320, y, 130, 52, [p], "boxb" if i else "box") + box(470, y, 120, 52, [pr], "box")
+    b += t(310, y + 30, "×", "tb", "middle") + t(460, y + 30, "=", "tb", "middle")
+b += t(10, 190, "r_E rises from 20% to 30% with leverage, so P/E = 1/r_E falls exactly as much as EPS rises.", "lbl")
+svg("u15_eps", W, H, b, "Debt-financed buyback: EPS rises from 5 to 7.50 but P/E falls from 5 to 3.33, so price stays 25")
+
+# ---------------- Unit 16: hedging and distress ----------------
+W, H = 600, 262; B0 = 210; sc = 1.3
+b = line(20, B0, 580, B0)
+grp = [("Unhedged", 85, 25), ("Hedged", 100, 20)]
+for i, (n, d, e) in enumerate(grp):
+    x = 60 + i * 170
+    b += rect(x, B0 - d * sc, 90, d * sc, "bara", 2) + t(x + 45, B0 - d * sc / 2 + 4, f"Debt {d}", "tbi", "middle")
+    b += rect(x, B0 - (d + e) * sc, 90, e * sc, "barg", 2) + t(x + 45, B0 - (d + e) * sc + e * sc / 2 + 4, f"Equity {e}", "tbi", "middle")
+    b += t(x + 45, B0 - (d + e) * sc - 6, f"Firm {d + e}", "num", "middle") + t(x + 45, B0 + 16, n, "t", "middle")
+b += t(370, 90, "+10 firm value", "tb") + t(370, 110, "(avoided distress cost 0.5 × 20)", "lbl") + t(370, 134, "Debt +15, equity −5", "lbl")
+b += t(20, 254, "Commit to hedge before borrowing, so lenders price it and shareholders get the gain.", "lbl")
+svg("u16_hedge", W, H, b, "Hedging raises firm value from 110 to 120; debt rises from 85 to 100 and equity falls from 25 to 20")
+
+# ---------------- Unit 19: synergy split ----------------
+W, H = 600, 200
+b = t(20, 20, "Synergies = 3,000 − 2,000 − 400 = 600", "tb")
+b += rect(20, 40, 350, 50, "barg", 4) + t(195, 70, "Target's premium 350 (price 750 − 400)", "tbi", "middle")
+b += rect(370, 40, 210, 50, "bara", 4) + t(475, 70, "Bidder's NPV 250", "tbi", "middle")
+b += t(20, 120, "Bidder's price: (2,000 + 250)/100 = $22.50", "lbl") + t(20, 140, "Stock deal: 750 / 22.50 = 33.33 new shares → bidder 75%, target 25%", "lbl")
+b += t(20, 160, "Max price = 400 + 600 = 1,000. Pay more and the bidder's NPV turns negative.", "lbl")
+svg("u19_split", W, H, b, "Synergies of 600 split into a 350 premium for the target and 250 NPV for the bidder")
+
+# ---------------- Unit 20: imputed value ----------------
+W, H = 600, 250; B0 = 210; sc = 0.12
+b = line(20, B0, 580, B0)
+x = 70; y = B0
+for v, n, cls in [(800, "Aviation 80×10", "bara"), (337.5, "O&G 90×3.75", "barg"), (360, "Transport 45×8", "barm")]:
+    b += rect(x, y - v * sc, 150, v * sc, cls, 2) + t(x + 75, y - v * sc / 2 + 4, f"{n} = {v:g}", "tbi" if cls != "barm" else "t", "middle"); y -= v * sc
+b += t(145, y - 6, "Imputed 1,497.5", "num", "middle") + t(145, B0 + 16, "Sum of the parts", "t", "middle")
+b += rect(330, B0 - 1100 * sc, 150, 1100 * sc, "boxa", 2) + t(405, B0 - 1100 * sc - 6, "Market 1,100", "num", "middle") + t(405, B0 + 16, "The conglomerate", "t", "middle")
+b += t(330, 40, "Discount 397.5 (26.5%)", "tb")
+svg("u20_imputed", W, H, b, "Firm XYZ: segments imputed at 1,497.5 versus market value 1,100, a 26.5 percent discount")
+
 open("figs.js", "w").write("/* Generated by make_figs.py */\nwindow.FIGS = " + json.dumps(F, ensure_ascii=False) + ";\n")
 print(len(F), "figures")

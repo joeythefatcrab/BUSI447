@@ -183,13 +183,20 @@ window.COURSE_MAP = {
   title: "Course map",
   html: `
 <div class="bigidea"><b>The whole course in one sentence:</b> a firm or project is worth the present value of the cash it produces, plus the value of the choices it lets managers make later, adjusted for how financing changes the cash that reaches investors.</div>
-${fig("map", "Three parts, ten units.")}
+${fig("map", "Part one: three parts, ten units (midterm).")}
+${fig("map2", "Part two: units 11–20, new for the final.")}
 <h2>Part 1 · What is it worth? (Units 1–3)</h2>
 <p>Measure the cash correctly (free cash flow: operating cash, minus investment in equipment and working capital). Then account for time and risk: discount at a rate that matches the project's market risk (CAPM with comparables), or turn risky cash into a certainty equivalent and discount at the risk-free rate.</p>
 <h2>Part 2 · What if we can adapt? (Units 4–6)</h2>
 <p>Standard NPV assumes you commit to every outcome. Real managers can abandon, wait, expand or launch follow-ons. Those rights are options. You price them with the same tools as stock options: build a tree, find the payoffs where you'd use the right, and discount with risk-neutral weights. Options are never worth less than zero, and uncertainty makes them more valuable.</p>
 <h2>Part 3 · Does financing matter? (Units 7–10)</h2>
 <p>In a perfect world, no (MM). With taxes, debt adds value through the interest tax shield. But debt also brings expected distress costs, conflicts between shareholders and lenders, worried stakeholders and information problems. The best capital structure balances these.</p>
+<h2>Part 4 · Financing tools (Units 11–14)</h2>
+<p>How to value a project when debt changes over time (APV: value it all-equity, then add the tax shields), how to pick debt maturity, whether to lease or buy (compare against borrowing, at the after-tax cost of debt), and how to price securities that turn into stock (warrants and convertibles, with dilution).</p>
+<h2>Part 5 · Payout, risk and managers (Units 15–17)</h2>
+<p>Paying out cash doesn't create value in a perfect market; taxes, signaling and agency costs decide policy. Hedging only creates value when it avoids real costs. Governance and pay exist because managers' goals differ from shareholders'.</p>
+<h2>Part 6 · Buying and selling firms (Units 18–20)</h2>
+<p>Mergers create synergies, but targets capture most of the gain through the premium. Value a deal as synergies minus premium, count new shares carefully in stock deals, and ignore EPS accretion. Break-ups unlock value when the parts are worth more than the whole.</p>
 <h2>How to use this app</h2>
 <ol class="steps"><li>Read each unit's lesson, starting with its "Start here" section.</li><li>Drill the flashcards until most are in box 4 or 5.</li><li>Do the practice set and read every explanation, even for questions you got right.</li><li>When all units are done, take mock exams and review what you missed.</li></ol>`
 };

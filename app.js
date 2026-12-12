@@ -16,7 +16,7 @@
     u.quiz = u.quiz.concat(x.quiz || []);
   });
   function fillFigs(el) { el.querySelectorAll("figure[data-fig]").forEach((f) => { if (!f.querySelector("svg") && FIGS[f.dataset.fig]) f.insertAdjacentHTML("afterbegin", FIGS[f.dataset.fig]); }); }
-  const EXAM = new Date("2026-10-05T09:00:00-05:00");
+  const EXAM = new Date("2026-12-14T14:00:00-06:00");
   const KEY = "busi447prep.v1";
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -47,7 +47,9 @@
   }
   function daysLeft() {
     const now = new Date();
-    const d = Math.ceil((EXAM - now) / 86400000);
+    if (now > EXAM) return -1;
+    const day = (x) => Date.UTC(x.getFullYear(), x.getMonth(), x.getDate());
+    const d = Math.round((day(EXAM) - day(now)) / 86400000);
     return d;
   }
   function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -91,7 +93,7 @@
     }).join("");
     rail.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => go(b.dataset.u)));
     const d = daysLeft();
-    $("#countdown").textContent = d > 1 ? `Midterm in ${d} days` : d === 1 ? "Midterm tomorrow" : d === 0 ? "Midterm today" : "Midterm done";
+    $("#countdown").textContent = d > 1 ? `Final in ${d} days` : d === 1 ? "Final tomorrow" : d === 0 ? "Final today" : "Final done";
   }
 
   // ---------- home ----------
@@ -116,8 +118,8 @@
       <section class="card hero">
         <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
           <span class="eyebrow">BUSI 447 · Advanced Corporate Finance</span>
-          <h1>${d > 0 ? `${d} day${d === 1 ? "" : "s"} to the midterm.` : "Midterm prep"}</h1>
-          <p>Ten units, each with a short lesson, a flashcard deck and practice questions in the style of the exam. Work through them in order, then take a mock exam. Your progress is saved in this browser.</p>
+          <h1>${d > 0 ? `${d} day${d === 1 ? "" : "s"} to the final.` : "Final prep"}</h1>
+          <p>Twenty units (1–10 midterm material, 11–20 new for the final), each with a short lesson, a flashcard deck and practice questions in the style of the exam. Work through them in order, then take a mock exam. Your progress is saved in this browser.</p>
           <div class="bar" aria-label="Overall progress ${o.pct}%"><i style="width:${o.pct}%"></i></div>
           <span class="muted" style="font-size:.85rem">Overall ${o.pct}% · each unit counts the lesson (20%), cards (40%) and best practice score (40%)</span>
         </div>
@@ -357,9 +359,11 @@
   function renderMock() {
     const pool = [];
     UNITS.forEach((u) => u.quiz.forEach((q, i) => pool.push(prepQ(u, q, i))));
-    view.innerHTML = `<section class="uhead"><span class="eyebrow">Exam simulation</span><h1>Mock exam</h1><p class="muted">Questions drawn at random from every unit. No feedback until you submit, like the real thing. The midterm is about 60 minutes with multiple choice and short answer, so this covers the multiple-choice half.</p></section>
+    const scopes = { all: () => true, final: (q) => q.unit.num >= 11, mid: (q) => q.unit.num <= 10 };
+    view.innerHTML = `<section class="uhead"><span class="eyebrow">Exam simulation</span><h1>Mock exam</h1><p class="muted">Questions drawn at random and spread evenly across units. No feedback until you submit. The real final is 3 hours of worked problems (six shorts, three long questions), so use this to check concepts, then do the practice final on paper.</p></section>
       <div class="card" style="display:flex;flex-direction:column;gap:14px">
         <div class="fields" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">
+          <label>Units<select id="ms"><option value="final">Final-only (11–20)</option><option value="all">Whole course (1–20)</option><option value="mid">Midterm review (1–10)</option></select></label>
           <label>Number of questions<input id="mn" type="number" min="5" max="${pool.length}" value="25"></label>
           <label>Time limit (minutes, 0 = none)<input id="mt" type="number" min="0" max="120" value="25"></label>
         </div>
@@ -367,9 +371,10 @@
         ${(P.mocks || []).length ? `<p class="note">Past attempts: ${P.mocks.slice(-5).map((m) => m.pct + "%").join(", ")}</p>` : ""}
       </div>`;
     $("#start").addEventListener("click", () => {
-      const n = Math.max(5, Math.min(pool.length, +$("#mn").value || 20));
+      const sub = pool.filter(scopes[$("#ms").value] || scopes.all);
+      const n = Math.max(5, Math.min(sub.length, +$("#mn").value || 20));
       const mins = Math.max(0, +$("#mt").value || 0);
-      runMock(balancedPick(pool, n), mins);
+      runMock(balancedPick(sub, n), mins);
     });
   }
 
@@ -517,15 +522,23 @@
       ["MM, no taxes", "V_L = V_U<br>r_E = r_A + (r_A − r_D)(D/E)<br>WACC = r_A"],
       ["MM with taxes", "V_L = V_U + tD<br>r_E = r_A + (r_A − r_D)(1 − t)(D/E)<br>WACC = (E/V)r_E + (D/V)r_D(1 − t) = r_A(1 − tD/V)"],
       ["Trade-off", "V_L = V_U + PV(tax shield) − Pr(default|D) × Cost_bankruptcy"],
+      ["APV and the TCJA cap", "APV = NPV at r_A + PV(tax shields) at r_D<br>Shield = t·r_D·D_(t−1)<br>Cap: deductible interest ≤ 30% × EBIT (EBITDA before 2022); excess carries forward"],
+      ["WACC with personal taxes", "(1 − t*) = (1 − t_c)(1 − t_E)/(1 − t_D)<br>Use the after-tax r_D(1 − t_c) inside WACC; a constant D/V keeps WACC valid"],
+      ["Lease vs buy", "Lessee CF_t = −L(1 − t) − t·Dep_t (lost shield); t = 0: + price<br>Discount at r_D(1 − t). Lease if NPV > 0 (L < break-even)<br>Lessor: same flows, opposite sign, its own tax rate"],
+      ["Warrants and convertibles", "Dilution: warrant = call on firm value ÷ (1 + q), q = new/old shares<br>Convertible = straight bond + conversion option<br>Payoff = max(bond, ratio × S)"],
+      ["Payout", "Ex-div: P_ex = P_cum − Div(1 − t_d)/(1 − t_g)<br>EPS after buyback ≠ value: P/E = 1/r_E falls with leverage<br>Repurchase: price unchanged, fewer shares"],
+      ["Hedging", "Value created = PV(avoided costs): distress, convex taxes, underinvestment<br>Expected after-tax income with no loss credit: E[max(0, X)(1 − t)]"],
+      ["M&A", "Synergies = V_AB − V_A − V_B · Premium = price − V_B<br>NPV_bidder = synergies − premium<br>Stock deal: x = price/V_AB, N = x·n_A/(1 − x), P = V_AB/(n_A + N)<br>Equity = EV − debt + cash + non-op assets − non-op liabilities"],
+      ["Restructuring", "Imputed value = Σ segment metric × pure-play multiple<br>Actual < imputed: discount · actual > imputed: premium"],
       ["Conflicts and Z-score", "Equity = max(0, V − D), Debt = min(V, D)<br>ΔE = NPV − ΔD<br>Z = 1.2X₁ + 1.4X₂ + 3.3X₃ + 0.6X₄ + 1.0X₅ (safe ≥ 2.99, distress ≤ 1.8)"]
     ];
-    view.innerHTML = `<section class="uhead"><span class="eyebrow">Reference</span><h1>Formula sheet</h1><p class="muted">Everything you need to compute on the midterm, in one place.</p></section>
+    view.innerHTML = `<section class="uhead"><span class="eyebrow">Reference</span><h1>Formula sheet</h1><p class="muted">Everything you need to compute on the final, in one place. Units 11–20 formulas are in the second half.</p></section>
       <div class="fgrid">${F.map(([h, f]) => `<div class="card"><h3>${h}</h3><div class="f">${f}</div></div>`).join("")}</div>`;
   }
 
   function renderMap() {
     const M = window.COURSE_MAP || { html: "" };
-    view.innerHTML = `<section class="uhead"><span class="eyebrow">Start here</span><h1>Course map</h1><p class="muted">The whole midterm on one page. Read this before the units, and come back whenever things blur together.</p></section>
+    view.innerHTML = `<section class="uhead"><span class="eyebrow">Start here</span><h1>Course map</h1><p class="muted">The whole course on one page. Read this before the units, and come back whenever things blur together.</p></section>
       <article class="card lesson"><section>${M.html}</section>
       <div class="lesson-foot"><span class="muted" style="font-family:var(--f-sans);font-size:.9rem">Ready?</span><div class="row"><button class="btn primary" data-go="u1">Start Unit 1 →</button></div></div></article>
       <div class="units">${UNITS.map(unitTile).join("")}</div>`;
@@ -535,7 +548,7 @@
   function renderAbout() {
     view.innerHTML = `<section class="uhead"><span class="eyebrow">About</span><h1>How this works</h1></section>
       <div class="card lesson" style="font-size:1rem">
-        <section><p>Built from the BUSI 447 lecture decks (Introduction through Debt–Equity Conflicts), Problem Sets 1–2, and the Ocean Carriers and Arundel cases. Problem-set answers are worked solutions, not an official key.</p>
+        <section><p>Built from the BUSI 447 lecture decks, problem sets, cases and the practice final. Units 1–10 cover the midterm material; units 11–20 cover the final-only decks (APV through divestiture). Problem-set answers are worked solutions, not an official key.</p>
         <p><b>Flashcards</b> use five boxes. "Knew it" moves a card up a box, "Didn't know" sends it back to box 1 and repeats it later in the session. A card in box 4 or 5 counts as mastered, and decks always show your weakest cards first.</p>
         <p><b>Progress</b> is saved in this browser only. Clearing site data or switching devices starts fresh.</p></section>
         <div class="lesson-foot"><span class="muted" style="font-family:var(--f-sans);font-size:.9rem" id="rmsg">Start over from scratch?</span><div class="row" id="rwrap"><button class="btn" id="reset">Reset all progress</button></div></div>
