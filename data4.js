@@ -37,8 +37,8 @@ ${fig("u6_mark", "Mark I's own cash flows have NPV −46.45, but at year 3 it op
   ],
   quiz: [
     { q: "A project worth 100 today will be worth 130 or 80 next year. Investment cost is 90 (now or next year). r* = 1.05, q = 0.5. What is the value of waiting?", c: ["10", "19.05", "40", "20"], a: 1, why: "Wait: up 130 − 90 = 40, down 0. 0.5 × 40/1.05 = 19.05." },
-    { q: "Same project. Investing now is worth 100 − 90 = 10. Should the firm invest now or wait?", c: ["Invest now", "Wait", "Indifferent", "Never invest"], a: 1, why: "19.05 > 10, so wait." },
-    { q: "Same project, but now the down value is 95 instead of 80. What should the firm do (ignoring interim cash flows)?", c: ["Wait, it's still uncertain", "It's in the money in both states, so waiting gives no protection; with any interim cash flow, invest now", "Never invest", "Abandon"], a: 1, why: "If the investment pays off in every state, the option to wait adds nothing beyond the time value of the cost." },
+    { q: "A project worth 100 today will be worth 130 or 80 next year; cost 90 now or next year; r* = 1.05, q = 0.5. Investing now is worth 10. Invest now or wait?", c: ["Invest now", "Wait", "Indifferent", "Never invest"], a: 1, why: "19.05 > 10, so wait." },
+    { q: "A project worth 100 today will be worth 130 or 95 next year; cost 90 now or next year. What should the firm do (ignoring interim cash flows)?", c: ["Wait, it's still uncertain", "It's in the money in both states, so waiting gives no protection; with any interim cash flow, invest now", "Never invest", "Abandon"], a: 1, why: "If the investment pays off in every state, the option to wait adds nothing beyond the time value of the cost." },
     { q: "A firm's project generates large cash flows each year. Delaying by a year would forgo one year's flows. All else equal, larger interim cash flows make…", c: ["waiting more attractive", "investing now more attractive", "no difference", "the option's volatility rise"], a: 1, why: "They're the dividends of the timing option. Bigger dividends favor early exercise." },
     { q: "Vacant land has a building opportunity worth 1,000 today and costing 1,100 to build. The land is still valuable because…", c: ["it's a call that may move into the money if building values rise", "land always appreciates", "the NPV is positive", "construction costs fall over time"], a: 0, why: "The option to build later has value even when building today would lose money." },
     { q: "Mark I's NPV is −46.45 and the option on Mark II is worth 55.27. What should the firm do?", c: ["Reject Mark I", "Launch Mark I (strategic NPV +8.82)", "Launch only Mark II", "Wait on both"], a: 1, why: "The follow-on option makes the package worth taking." },
@@ -75,12 +75,12 @@ ${fig("u7_split", "The same $1M of operating income, split three ways. Debt shri
   ],
   quiz: [
     { q: "No taxes. r_A = 12%, r_D = 6%, D/V = 40%. What is r_E?", c: ["12%", "16%", "18%", "14.4%"], a: 1, why: "D/E = 0.4/0.6 = 0.667. r_E = 12% + 6% × 0.667 = 16%." },
-    { q: "Same firm, no taxes. What is its WACC?", c: ["12%", "10%", "16%", "9.6%"], a: 0, why: "0.6 × 16% + 0.4 × 6% = 12% = r_A, as MM says." },
+    { q: "No taxes. r_A = 12%, r_D = 6%, D/V = 40% (so r_E = 16%). What is the WACC?", c: ["12%", "10%", "16%", "9.6%"], a: 0, why: "0.6 × 16% + 0.4 × 6% = 12% = r_A, as MM says." },
     { q: "Firm worth 50M unlevered issues 10M of permanent debt (t = 25%) and uses it to buy back shares. What are V_L and E?", c: ["50 and 40", "52.5 and 42.5", "60 and 50", "52.5 and 52.5"], a: 1, why: "V_L = 50 + 0.25 × 10 = 52.5. E = 52.5 − 10 = 42.5." },
     { q: "EBIT 500, t = 40%, debt 1,000 at 8% (permanent). What is the annual interest tax shield?", c: ["32", "80", "200", "48"], a: 0, why: "0.40 × 0.08 × 1,000 = 32." },
     { q: "In MM without taxes, which statement is true as leverage increases?", c: ["β_E falls", "β_A rises", "β_E rises while β_A is unchanged", "Both betas are unchanged"], a: 2, why: "β_E = β_A + (β_A − β_D)D/E." },
     { q: "With corporate taxes, r_A = 10%, r_D = 6%, t = 30%, D/E = 1. What is r_E?", c: ["14%", "12.8%", "11.2%", "10%"], a: 1, why: "10% + 4% × 0.7 × 1 = 12.8%." },
-    { q: "Same firm (D/V = 50%). What is the WACC?", c: ["10%", "8.5%", "9.4%", "8.0%"], a: 1, why: "r_A(1 − tD/V) = 10% × (1 − 0.15) = 8.5%. Check: 0.5 × 12.8% + 0.5 × 6% × 0.7 = 6.4% + 2.1% = 8.5%." },
+    { q: "With corporate taxes: r_A = 10%, r_D = 6%, t = 30%, D/V = 50%. What is the WACC?", c: ["10%", "8.5%", "9.4%", "8.0%"], a: 1, why: "r_A(1 − tD/V) = 10% × (1 − 0.15) = 8.5%. Check: 0.5 × 12.8% + 0.5 × 6% × 0.7 = 6.4% + 2.1% = 8.5%." },
     { q: "Taken literally, MM with corporate taxes implies firms should…", c: ["use no debt", "use almost all debt", "match their industry's leverage", "hold equal debt and equity"], a: 1, why: "V_L = V_U + tD keeps rising with D. Unit 8 adds the costs that stop this." }
   ]
 };
@@ -139,7 +139,7 @@ ${fig("u9_liq", "Liquidating maximizes total value (480 vs 400), but equity vote
   ],
   quiz: [
     { q: "A firm worth 80 owes 100 (due next year). A project costs 10 (paid by equity) and adds 15 of value for sure. What happens to equity value?", c: ["+5", "−10", "+15", "0"], a: 1, why: "V goes 80 → 95, still below 100, so debt captures all of it (ΔD = +15). Equity paid 10: ΔE = NPV − ΔD = 5 − 15 = −10." },
-    { q: "Same firm, but the project adds 35 instead of 15. Now equity's change in value is…", c: ["+5", "+15", "−10", "+25"], a: 0, why: "V goes 80 → 115. Debt rises from 80 to 100 (ΔD = 20); equity goes 0 → 15 after paying 10: ΔE = 25 − 20 = +5." },
+    { q: "A firm worth 80 owes 100 (due next year). A project costs 10 (paid by equity) and adds 35 of value for sure. Equity's change in value is…", c: ["+5", "+15", "−10", "+25"], a: 0, why: "V goes 80 → 115. Debt rises from 80 to 100 (ΔD = 20); equity goes 0 → 15 after paying 10: ΔE = 25 − 20 = +5." },
     { q: "Debt face 50. Project A pays 60 or 60; project B pays 100 or 10 (50/50). Equity's expected payoff is…", c: ["A: 10, B: 25", "A: 10, B: 30", "A: 60, B: 55", "A: 0, B: 25"], a: 0, why: "A: max(0, 60 − 50) = 10 both states. B: ½(50) + ½(0) = 25." },
     { q: "In the previous question, firm value is 60 under A and 55 under B. Shareholders prefer…", c: ["A, because it's worth more", "B, because equity gets 25 vs 10", "indifferent", "neither"], a: 1, why: "Asset substitution: they pick the riskier, lower-value project." },
     { q: "Debt of 200 is due. Liquidation value now is 210. Continuing gives 300 or 60 (50/50). What does equity prefer?", c: ["Liquidate: 10 for sure", "Continue: expected 50", "Indifferent", "Liquidate: going concern is 180"], a: 1, why: "Continue: ½ × (300 − 200) + ½ × 0 = 50 > 10. (Total value is 180 < 210, so liquidating is efficient.)" },
@@ -170,7 +170,7 @@ ${fig("u10_ladder", "Firms use the cheapest, least information-sensitive money f
   ],
   quiz: [
     { q: "A firm has $100M of retained cash and needs $60M for a project. Under the pecking order, it should…", c: ["issue $60M of equity", "issue $60M of safe debt", "use internal funds", "issue convertibles"], a: 2, why: "Internal funds come first." },
-    { q: "The same firm needs $150M. Under the pecking order, after using its $100M of cash, it raises the rest with…", c: ["equity", "safe debt", "convertibles", "it shouldn't invest"], a: 1, why: "Next rung: safe debt." },
+    { q: "A firm has $100M of retained cash and needs $150M. Under the pecking order, after using its cash, it raises the rest with…", c: ["equity", "safe debt", "convertibles", "it shouldn't invest"], a: 1, why: "Next rung: safe debt." },
     { q: "Which firm should be most cautious about high leverage because of stakeholders?", c: ["A gold miner selling to commodity markets", "A software firm whose customers rely on years of updates and support", "A firm whose suppliers sell standardized goods", "A holding company"], a: 1, why: "Customers who need future service care whether the firm survives." },
     { q: "Graham et al. (2023) find workers' earnings in a bankruptcy year fall by about…", c: ["1%", "10%", "50%", "90%"], a: 1, why: "About 10% in the bankruptcy year, and about 67% cumulatively (PV) over 7 years." },
     { q: "Why might a firm with plenty of borrowing capacity keep zero debt, under the pecking order?", c: ["It's maximizing tax shields", "It has enough internal cash, so it never needs outside money", "Its stock is undervalued", "Debt is illegal for it"], a: 1, why: "Profitable firms don't need to climb the ladder." },

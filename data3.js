@@ -118,8 +118,8 @@ ${fig("u3_scatter", "The apartments' value rises and falls with the market. That
   ],
   quiz: [
     { q: "States (50/50): market return 20% or 0%; cash flow 150 or 50. r_f = 5%. What is cov(CF, r_m)?", c: ["5", "10", "2.5", "50"], a: 0, why: "E[r_m] = 10%, E[CF] = 100. cov = ½(0.10)(50) + ½(−0.10)(−50) = 5." },
-    { q: "Same setup: var(r_m) = 0.01. What is the cash-flow beta?", c: ["50", "500", "5", "0.5"], a: 1, why: "b = cov/var = 5/0.01 = 500." },
-    { q: "Same setup: what is the CE and the PV?", c: ["CE 75, PV 71.43", "CE 100, PV 95.24", "CE 97.5, PV 92.86", "CE 50, PV 47.62"], a: 0, why: "Premium = 500 × (10% − 5%) = 25. CE = 100 − 25 = 75. PV = 75/1.05 = 71.43." },
+    { q: "States (50/50): market return 20% or 0%; cash flow 150 or 50; cov(CF, r_m) = 5, var(r_m) = 0.01. What is the cash-flow beta?", c: ["50", "500", "5", "0.5"], a: 1, why: "b = cov/var = 5/0.01 = 500." },
+    { q: "E[CF] = 100, cash-flow beta b = 500, E[r_m] = 10%, r_f = 5%. What are the CE and the PV?", c: ["CE 75, PV 71.43", "CE 100, PV 95.24", "CE 97.5, PV 92.86", "CE 50, PV 47.62"], a: 0, why: "Premium = 500 × (10% − 5%) = 25. CE = 100 − 25 = 75. PV = 75/1.05 = 71.43." },
     { q: "A project's cash flow is completely unrelated to the market. Its expected value is 220 in one year; r_f = 10%. Its value today is…", c: ["200", "less than 200 because it's risky", "more than 200", "can't tell without its volatility"], a: 0, why: "b = 0, so CE = E[CF] = 220 and PV = 220/1.1 = 200." },
     { q: "The 2-year copper forward price is $3.00/lb. A mine will produce 1,000 lb in 2 years at $1.00/lb. The 2-year rate is 10%. What is the PV?", c: ["$1,818", "$1,653", "$2,000", "$2,479"], a: 1, why: "CE = 1,000 × (3 − 1) = 2,000. PV = 2,000/1.1² = 1,652.89." },
     { q: "A firm hedges next year's revenue at a guaranteed $H with futures. Under no arbitrage, the certainty equivalent of that revenue is…", c: ["H", "E[revenue]", "H discounted at the risky rate", "zero, since hedging has no value"], a: 0, why: "A hedged cash flow is certain, so its CE is H." },
@@ -186,7 +186,7 @@ ${fig("u5_ps2q4", "With certain cash flows, the option is just a stopping rule: 
   ],
   quiz: [
     { q: "A project is worth 100 or 40 next year (50/50). You can sell the assets for 60 at that point. What are the payoffs with the abandonment option?", c: ["100 and 40", "100 and 60", "60 and 60", "40 and 60"], a: 1, why: "Keep the project when it's worth 100; sell for 60 when it's worth only 40." },
-    { q: "Same project: u = 1.25, d = 0.5 relative to today's value of 80, r* = 1.05. What is q?", c: ["0.733", "0.5", "0.6", "0.4"], a: 0, why: "q = (1.05 − 0.5)/(1.25 − 0.5) = 0.55/0.75 = 0.733." },
+    { q: "A project worth 80 today will be worth 100 or 40 next year (u = 1.25, d = 0.5); r* = 1.05. What is q?", c: ["0.733", "0.5", "0.6", "0.4"], a: 0, why: "q = (1.05 − 0.5)/(1.25 − 0.5) = 0.55/0.75 = 0.733." },
     { q: "Using q = 0.733 and r* = 1.05, what is the project worth with the option (payoffs 100 and 60)?", c: ["80.0", "85.0", "90.0", "95.2"], a: 1, why: "(0.733 × 100 + 0.267 × 60)/1.05 = (73.3 + 16.0)/1.05 = 85.0." },
     { q: "The project without the option is worth 80 today (it's the underlying). With the option it's worth 85. The abandonment option is worth…", c: ["5", "85", "−5", "can't tell without the investment"], a: 0, why: "With − without = 85 − 80 = 5." },
     { q: "Which real option is most like a call?", c: ["Abandoning for salvage", "Shutting down temporarily", "Delaying an investment until next year", "Selling assets if demand is low"], a: 2, why: "Delaying keeps the right to buy into the project later by paying the investment cost: a call." },

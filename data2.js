@@ -102,7 +102,7 @@ window.UNITS.push({
   ],
   quiz: [
     { q: "No taxes. r_A = 10%, r_D = 5%, D/E = 1. What is r_E?", c: ["10%", "12.5%", "15%", "20%"], a: 2, why: "r_E = 10% + (10% − 5%) × 1 = 15%." },
-    { q: "Same firm but with a 40% corporate tax rate. What is r_E?", c: ["15%", "13%", "11%", "12%"], a: 1, why: "r_E = 10% + (5%)(1 − 0.4)(1) = 13%." },
+    { q: "r_A = 10%, r_D = 5%, D/E = 1, corporate tax rate 40%. What is r_E?", c: ["15%", "13%", "11%", "12%"], a: 1, why: "r_E = 10% + (5%)(1 − 0.4)(1) = 13%." },
     { q: "r_A = 10%, t = 40%, D/V = 50%. What is the WACC?", c: ["10%", "8%", "6%", "9%"], a: 1, why: "WACC = r_A(1 − t·D/V) = 10%(1 − 0.2) = 8%." },
     { q: "An all-equity firm is worth 100. It issues 50 of permanent debt to buy back stock, with t = 30%. What is the firm worth?", c: ["100", "115", "130", "85"], a: 1, why: "V_L = V_U + tD = 100 + 0.3 × 50 = 115." },
     { q: "In perfect markets, a firm swaps equity for debt. Which statement is correct?", c: ["Firm value rises because debt is cheaper", "WACC falls", "The cost of equity rises but WACC and firm value are unchanged", "The cost of debt rises to equal the cost of equity"], a: 2, why: "MM: cheaper debt is exactly offset by riskier, more expensive equity." },

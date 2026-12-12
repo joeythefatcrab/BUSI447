@@ -49,7 +49,7 @@ window.UNITS.push({
   ],
   quiz: [
     { q: "Debt face 100. Assets will be 150 or 90 (½ each); default costs 20. A free hedge locks assets at 120. Value created by hedging?", c: ["0", "10", "20", "30"], a: 1, why: "Unhedged 0.5(150) + 0.5(70) = 110; hedged 120; gain = expected distress cost 0.5 × 20." },
-    { q: "Same firm: what happens to equity value when it hedges?", c: ["Rises from 20 to 25", "Falls from 25 to 20", "Unchanged", "Falls to 0"], a: 1, why: "Unhedged E = 0.5 × 50 = 25; hedged E = 120 − 100 = 20. Debt goes from 85 to 100." },
+    { q: "Debt face 100. Assets will be 150 or 90 (½ each); default costs 20. A free hedge locks assets at 120. What happens to equity value when it hedges?", c: ["Rises from 20 to 25", "Falls from 25 to 20", "Unchanged", "Falls to 0"], a: 1, why: "Unhedged E = 0.5 × 50 = 25; hedged E = 120 − 100 = 20. Debt goes from 85 to 100." },
     { q: "Pre-tax income 100 or −20 (½ each), t = 40%, losses get no tax credit. Hedged income 35. Expected after-tax income unhedged vs hedged?", c: ["24 vs 21", "20 vs 21", "40 vs 35", "12 vs 21"], a: 1, why: "Unhedged: 0.5 × 60 + 0.5 × (−20) = 20. Hedged: 35 × 0.6 = 21." },
     { q: "An airline wants protection against rising fuel prices but wants to benefit if they fall, at low cost. Best fit?", c: ["Sell fuel futures", "Buy puts on fuel", "A collar: buy calls, sell puts", "Do nothing"], a: 2, why: "Calls cap the cost; selling puts pays for the calls." },
     { q: "Why might an oil producer deliberately hedge only part of its output?", c: ["Hedging is illegal above 50%", "Its investment opportunities rise with oil prices, so it wants cash in high-price states", "Futures are always overpriced", "It wants more volatility for debtholders"], a: 1, why: "Cash flows and opportunities are positively correlated." },
@@ -218,7 +218,7 @@ window.UNITS.push({
   ],
   quiz: [
     { q: "A is worth $2,000 (100 shares), B $400. Combined with synergies: $3,000. A pays $750 cash. What is A's NPV?", c: ["$600", "$350", "$250", "$100"], a: 2, why: "Synergies 600 − premium 350 = 250." },
-    { q: "Same deal paid in stock. How many shares does A issue?", c: ["37.5", "33.33", "25", "40"], a: 1, why: "A's post price = 2,250/100 = 22.50; 750/22.50 = 33.33 (or x = 0.25 → N = 33.33)." },
+    { q: "A is worth $2,000 (100 shares), B $400; combined with synergies $3,000. A pays $750 in stock. How many new shares does A issue?", c: ["37.5", "33.33", "25", "40"], a: 1, why: "A's post price = 2,250/100 = 22.50; 750/22.50 = 33.33 (or x = 0.25 → N = 33.33)." },
     { q: "Bidder: 50M shares at $30 ($1,500M). Combined value $1,900M. Offer $360M in stock. Shares issued?", c: ["12.00M", "11.69M", "10.00M", "18.95M"], a: 1, why: "x = 360/1,900 = 0.1895; N = 0.1895 × 50/0.8105 = 11.69M." },
     { q: "Seller's standalone FCF next year is 24, growing 2% forever, r = 10%. Its value?", c: ["240", "300", "400", "200"], a: 1, why: "24/(0.10 − 0.02) = 300." },
     { q: "Synergies raise Seller's growth to 4%. Value to Bidder and synergies?", c: ["400 and 100", "350 and 50", "600 and 300", "400 and 0"], a: 0, why: "24/0.06 = 400; 400 − 300 = 100." },
